@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Arcade</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #15121f;
+    --surface: #201c30;
+    --line: #38314f;
+    --text: #f3f0ff;
+    --muted: #aca5c6;
+    --accent: #ffc247;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { width: min(1100px, 100% - 2rem); margin: 0 auto; }
+
+  header {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    align-items: center; justify-content: space-between;
+    padding: 2rem 0 1.25rem;
+    border-bottom: 4px solid var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font: 900 clamp(2rem, 7vw, 3.5rem)/1 "Arial Black", Impact, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  #search {
+    width: min(320px, 100%);
+    padding: 0.75rem 1rem;
+    font: inherit; color: var(--text);
+    background: var(--surface);
+    border: 2px solid var(--line); border-radius: 999px;
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Game player */
+  #player {
+    display: flex; flex-direction: column;
+    margin-top: 1.5rem;
+    background: #000;
+    border: 2px solid var(--line); border-radius: 12px; overflow: hidden;
+  }
+  .bar {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+    padding: 0.6rem 0.75rem; background: var(--surface);
+  }
+  .bar h2 { margin: 0 auto 0 0; font-size: 1.05rem; }
+  #frame-slot { height: 75vh; min-height: 360px; }
+  #frame-slot iframe { display: block; width: 100%; height: 100%; border: 0; }
+  #player:fullscreen { border: 0; border-radius: 0; }
+  #player:fullscreen #frame-slot { flex: 1; height: auto; min-height: 0; }
+
+  /* Cards */
+  #grid {
+    display: grid; gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    padding: 1.75rem 0 3rem;
+  }
+  .card {
+    display: flex; flex-direction: column; gap: 0.75rem;
+    padding: 1.25rem;
+    background: var(--surface);
+    border-radius: 6px 6px 16px 16px;
+    border-top: 10px solid var(--color, var(--accent));
+  }
+  .card h2 { margin: 0; font-size: 1.35rem; line-height: 1.25; }
+  .card p { margin: 0 0 auto; color: var(--muted); }
+  button, .btn {
+    padding: 0.6rem 1.1rem;
+    font: inherit; font-weight: 700; cursor: pointer;
+    color: var(--text); background: transparent;
+    border: 2px solid var(--line); border-radius: 8px;
+  }
+  .play { color: #15121f; background: var(--color, var(--accent)); border-color: transparent; }
+  button:hover { filter: brightness(1.15); }
+  .new-tab { color: var(--muted); text-align: center; font-size: 0.95rem; }
+  .new-tab:hover { color: var(--text); }
+  #empty { text-align: center; color: var(--muted); padding: 0 0 3rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Apex Arcade</h1>
+    <input type="search" id="search" placeholder="Search games by name" aria-label="Search games by name">
+  </header>
+
+  <section id="player" hidden aria-label="Game player">
+    <div class="bar">
+      <h2 id="player-title"></h2>
+      <button type="button" id="fullscreen">Fullscreen</button>
+      <button type="button" id="close">Close Game</button>
+    </div>
+    <div id="frame-slot"></div>
+  </section>
+
+  <main id="grid">
+
+    <!--
+      ================= HOW TO ADD A NEW GAME =================
+      1. Copy one whole block, from <article class="card"> to </article>.
+      2. Paste it above the "PASTE NEW GAMES ABOVE THIS LINE" comment.
+      3. Change the title, description, file name (href) and color.
+         In the href, write every space in the file name as %20.
+         Example: "My Game.html" becomes "My%20Game.html"
+      File names are case-sensitive on GitHub Pages.
+      The Play Here button uses the href automatically.
+      =========================================================
+    -->
+
+    <!-- GAME 1: V12.1 copy.html -->
+    <article class="card" style="--color:#ffc247">
+      <h2>[Game 1 Name]</h2>
+      <p>[Brief description]</p>
+      <button type="button" class="play">Play Here</button>
+      <a class="new-tab" href="V12.1%20copy.html" target="_blank" rel="noopener">Open Fullscreen / New Tab</a>
+    </article>
+
+    <!-- GAME 2: V9_103_Car_BETA.html -->
+    <article class="card" style="--color:#ff7a8a">
+      <h2>[Car Game Name]</h2>
+      <p>[Brief description]</p>
+      <button type="button" class="play">Play Here</button>
+      <a class="new-tab" href="V9_103_Car_BETA.html" target="_blank" rel="noopener">Open Fullscreen / New Tab</a>
+    </article>
+
+    <!-- GAME 3: ZN_V29_Stable.html -->
+    <article class="card" style="--color:#5fd6c4">
+      <h2>[ZN Game Name]</h2>
+      <p>[Brief description]</p>
+      <button type="button" class="play">Play Here</button>
+      <a class="new-tab" href="ZN_V29_Stable.html" target="_blank" rel="noopener">Open Fullscreen / New Tab</a>
+    </article>
+
+    <!-- GAME 4: index (7).html -->
+    <article class="card" style="--color:#a996ff">
+      <h2>[Game 4 Name]</h2>
+      <p>[Brief description]</p>
+      <button type="button" class="play">Play Here</button>
+      <a class="new-tab" href="index%20(7).html" target="_blank" rel="noopener">Open Fullscreen / New Tab</a>
+    </article>
+
+    <!-- ===== PASTE NEW GAMES ABOVE THIS LINE ===== -->
+
+  </main>
+
+  <p id="empty" hidden>No games match that name. Clear the search to see them all.</p>
+</div>
+
+<script>
+  const grid = document.getElementById('grid');
+  const player = document.getElementById('player');
+  const slot = document.getElementById('frame-slot');
+  const playerTitle = document.getElementById('player-title');
+  let lastButton = null;
+
+  // Play Here: works for every card, including ones you add later
+  grid.addEventListener('click', (event) => {
+    const button = event.target.closest('.play');
+    if (!button) return;
+    const card = button.closest('.card');
+    const title = card.querySelector('h2').textContent;
+
+    // A fresh iframe each time keeps the browser Back button clean
+    const frame = document.createElement('iframe');
+    frame.title = title;
+    frame.allow = 'fullscreen; autoplay; gamepad';
+    frame.src = card.querySelector('.new-tab').getAttribute('href');
+    frame.addEventListener('load', () => frame.focus()); // keyboard controls work right away
+
+    slot.replaceChildren(frame);
+    playerTitle.textContent = title;
+    player.hidden = false;
+    lastButton = button;
+    player.scrollIntoView({ block: 'start' });
+  });
+
+  // Close Game: removing the iframe also stops its sound
+  document.getElementById('close').addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    slot.replaceChildren();
+    player.hidden = true;
+    if (lastButton) lastButton.focus();
+  });
+
+  // Fullscreen: includes the top bar so Close Game stays reachable
+  document.getElementById('fullscreen').addEventListener('click', () => {
+    const frame = slot.querySelector('iframe');
+    if (!frame) return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else if (player.requestFullscreen) {
+      player.requestFullscreen().then(() => frame.focus()).catch(() => {});
+    } else if (frame.webkitRequestFullscreen) {
+      frame.webkitRequestFullscreen();
+    } else {
+      window.open(frame.src, '_blank'); // e.g. iPhone, which has no element fullscreen
+    }
+  });
+
+  // Search by game name
+  document.getElementById('search').addEventListener('input', (event) => {
+    const query = event.target.value.trim().toLowerCase();
+    let shown = 0;
+    grid.querySelectorAll('.card').forEach((card) => {
+      const match = card.querySelector('h2').textContent.toLowerCase().includes(query);
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    document.getElementById('empty').hidden = shown > 0;
+  });
+</script>
+</body>
+</html>
